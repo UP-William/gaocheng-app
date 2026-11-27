@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f3f3ee;
+  --card: #ffffff;
+  --panel: #ecece5;
+  --line: rgba(17, 17, 16, 0.1);
+  --ink: #111110;
+  --sub: #56564f;
+  --mute: #8b8b81;
+
+  --brand-rgb: 255 46 77;
+  --brand-2-rgb: 255 107 129;
+  --brand-3-rgb: 255 217 198;
+  --brand-4-rgb: 230 225 255;
+
+  --mesh-1: rgba(255, 107, 129, 0.7);
+  --mesh-2: rgba(255, 217, 198, 0.62);
+  --mesh-3: rgba(230, 225, 255, 0.66);
+  --mesh-d1: rgba(255, 46, 77, 0.2);
+  --mesh-d2: rgba(230, 225, 255, 0.18);
+
+  --tex-silk: 0.28;
+  --tex-dot: 0.14;
+  --tex-silk-dark: 0.07;
+  --tex-dot-dark: 0.12;
+}
+
+.dark {
+  --bg: #0b0b0c;
+  --card: #161618;
+  --panel: #1c1c1f;
+  --line: rgba(255, 255, 255, 0.08);
+  --ink: #f5f5f7;
+  --sub: #a1a1aa;
+  --mute: #6e6e78;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  background: var(--bg);
+  color-scheme: light dark;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgb(var(--brand-rgb));
+  color: #fff;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.safe-b {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.safe-t {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* 底面纹理：只作用于页面底色，卡片与图片保持干净 */
+html[data-tex='silk'] body {
+  background-image:
+    repeating-linear-gradient(112deg, rgb(255 255 255 / var(--tex-silk)) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(112deg, rgb(17 17 16 / calc(var(--tex-silk) * 0.16)) 0 1px, transparent 1px 14px);
+  background-attachment: fixed;
+}
+
+html[data-tex='dots'] body {
+  background-image: radial-gradient(rgb(17 17 16 / var(--tex-dot)) 0.7px, transparent 1.1px);
+  background-size: 13px 13px;
+  background-attachment: fixed;
+}
+
+html.dark[data-tex='silk'] body {
+  background-image:
+    repeating-linear-gradient(112deg, rgb(255 255 255 / var(--tex-silk-dark)) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(112deg, rgb(0 0 0 / calc(var(--tex-silk-dark) * 1.4)) 0 1px, transparent 1px 14px);
+  background-attachment: fixed;
+}
+
+html.dark[data-tex='dots'] body {
+  background-image: radial-gradient(rgb(255 255 255 / var(--tex-dot-dark)) 0.7px, transparent 1.1px);
+  background-size: 13px 13px;
+  background-attachment: fixed;
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-2xl border border-line bg-panel px-4 py-3 text-[15px] text-ink outline-none transition placeholder:text-mute focus:border-brand/70;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-card shadow-soft;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium leading-none;
+  }
+  .icon-btn {
+    @apply grid place-items-center rounded-full border border-line bg-card text-ink shadow-soft backdrop-blur transition active:scale-95;
+  }
+  .mesh {
+    background:
+      radial-gradient(58% 90% at 8% 0%, var(--mesh-1) 0%, rgba(255, 255, 255, 0) 62%),
+      radial-gradient(45% 70% at 96% 4%, var(--mesh-2) 0%, rgba(255, 255, 255, 0) 60%),
+      radial-gradient(42% 62% at 72% 108%, var(--mesh-3) 0%, rgba(255, 255, 255, 0) 64%),
+      #fbfaf6;
+  }
+  .dark .mesh {
+    background:
+      radial-gradient(55% 80% at 10% 0%, var(--mesh-d1) 0%, rgba(0, 0, 0, 0) 62%),
+      radial-gradient(45% 70% at 95% 5%, var(--mesh-d2) 0%, rgba(0, 0, 0, 0) 60%),
+      #17171a;
+  }
+}
+
+input[type='range'] {
+  accent-color: rgb(var(--brand-rgb));
+}
+
+textarea {
+  resize: none;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.tmp/
+*.log
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+server/data/
+shots/*.tmp
+.DS_Store
